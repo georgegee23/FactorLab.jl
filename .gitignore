@@ -12,3 +12,6 @@ lcov.info
 
 # Real or licensed data: never commit it or send it to external tools.
 /data/
+
+# Scratch REPL file (not part of the packages)
+PlayArea.jl

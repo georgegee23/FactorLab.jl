@@ -1,22 +1,26 @@
 # Progress: FactorLab.jl + FactorZoo.jl
 
-Sessions since last Mentor review: 0
+Sessions since last Mentor review: 1
 
 ## Scoreboard
-- Cold questions passed: 0/0
-- Predictions right: 0/0
+- Cold questions passed: 2/5 (2026-12-19 placement: P2 0.4 lag across a gap, pass; P3 7.2 drift weights, pass, REPL as calculator; P1 0.1, P4 7.3, P5 0.3 fail)
+- Predictions right: 7/8 (2026-12-19: `isequal(1, 1.0)`, `1 === 1.0`, `unique([NaN, NaN, missing, missing])`, `missing | true`, `missing & false`, `isequal(NaN, -NaN)`, `NaN === -NaN` right; `missing == 5` predicted `false`, got `missing`)
 - Review drills caught: 0/0
 
 ## Topics
-Statuses stay "-" until placement. AI levels are provisional; the tutor adjusts them after placement.
+Placement done 2026-12-19 (5 probes). Levels for later units stay provisional until each unit's entry check.
+
+**Core ideas (adopted 2026-12-19, all five from docs/project-brief.md; Build route once):** (1) missingness contract (0.1, 1.1); (2) point-in-time alignment (1.3, 2.1, 2.2, 8.2); (3) cross-sectional numerics (4.3, 4.4); (4) backtest accounting (7.2, 7.3); (5) overlapping-observation inference (6.2, 6.4).
+
+**Agreement notes:** Calculator rule for cold questions (2026-12-19): write the whole setup first, then use the REPL or a calculator once for the arithmetic; rerunning after changing the setup makes it not cold. Learner's stated priority (2026-12-19): less ceremony, more learning by building.
 
 | Topic | Status (Date) | AI Level | Route | Next Decay Check | Probes Used (angles only) |
 |---|---|---|---|---|---|
 | Plumbing (Pkg, scaffolding, wiring, docstrings, show, CI, extensions) | - | Delegate | - | - | - |
-| 0.1 Missing, NaN, and equality | - | By hand | Build | - | - |
-| 0.2 Floating-point limits | - | By hand | Build | - | - |
-| 0.3 Return arithmetic and conventions | - | By hand | Build | - | - |
-| 0.4 Panel data and calendars | - | By hand | Build | - | - |
+| 0.1 Missing, NaN, and equality | in progress (2026-12-19) | By hand | Build | - | `.==` vs `isequal` on `[1.0, missing, NaN]`, and which equality for test outputs (placement, fail); explain-back of `==` / `isequal` / `===` and the choice for missing positions in `compare_panels` (pass, after L1 on the `Dict` question) |
+| 0.2 Floating-point limits | - (not probed; probe at entry) | By hand | Build | - | - |
+| 0.3 Return arithmetic and conventions | needs review (2026-12-19) | By hand | Build | - | compounded return of +10/−10/+10 (placement, fail: gave the growth-factor expression, no number; `− 1` added after feedback) |
+| 0.4 Panel data and calendars | placement pass (2026-12-19) | Pair | Spec | - | row lag vs calendar lag across a missing row, long vs wide (placement, pass) |
 | 1.1 Invariants and error design | - | By hand | Build | - | - |
 | 1.2 Encapsulation and aliasing | - | By hand | Build | - | - |
 | 1.3 Keys, joins, and grid expansion | - | By hand | Build | - | - |
@@ -44,8 +48,8 @@ Statuses stay "-" until placement. AI levels are provisional; the tutor adjusts 
 | 6.4 Fama-MacBeth | - | By hand | Build | - | - |
 | 6.5 Positive and negative controls (oracle piece) | - | By hand | Build | - | - |
 | 7.1 Signals to weights | - | Pair | Spec | - | - |
-| 7.2 NAV accounting and drift | - | By hand | Build | - | - |
-| 7.3 Turnover and costs | - | By hand | Build | - | - |
+| 7.2 NAV accounting and drift | placement pass (2026-12-19) | By hand | Build | - | end weights after +20%/−10% from 50/50 (placement, pass; REPL as calculator) |
+| 7.3 Turnover and costs | needs review (2026-12-19) | By hand | Build | - | two-sided turnover and cost for replacing half of four equal holdings (placement, fail: asked for the definition; charged each trade as a full unit) |
 | 7.4 Execution timing and missing returns | - | By hand | Build | - | - |
 | 8.1 Volatility factors | - | Pair | Spec | - | - |
 | 8.2 Point-in-time fundamentals | - | By hand | Build | - | - |
@@ -58,7 +62,7 @@ Statuses stay "-" until placement. AI levels are provisional; the tutor adjusts 
 | 10.2 Masked kernels and equivalence | - | Pair | Spec | - | - |
 
 ## Open Holes
-- none yet
+- none open. Patched 2026-12-19 by experiment: `missing == missing` is `missing`, not `true` (`missing | true` and `missing & false` predicted right); `isequal` is the hashing/`Dict` equality, not `isapprox(...; nans = true)` (L1 on the `Dict` question).
 
 ## Open Debts (Max 3)
 - none
@@ -67,12 +71,13 @@ Statuses stay "-" until placement. AI levels are provisional; the tutor adjusts 
 - none
 
 ## Next Step
-- Piece: Phase 0: review the pre-drafted curriculum map, Lindy filter, and Core ideas with the learner; run 3-5 cold probes (Units 0-2 and 6-7); set initial AI levels; then start Topic 0.1
+- Piece: Topic 0.1 build piece: create learning/decisions.md and write the Unit 0 entry "missing vs. invalid values" (choice, alternatives, reason, falsifier), in the learner's words. Then the "why Julia" entry, then a 0.2 entry probe. Parked for 0.2/1.5: predict `isequal(0.1 + 0.2, 0.3)` before building `compare_panels`.
+- Working agreement: the learner writes predictions as comments in PlayArea.jl; Claude runs the file and shows raw output.
 - Mode: Full
 
 ## Recent Sessions (Keep Last 5)
-- none yet
+- **2026-12-19** | Piece: Phase 0 placement, then Topic 0.1 experiments | Cold Q: placement 2/5 (P2 0.4 pass, P3 7.2 pass with REPL as calculator; P1 0.1, P4 7.3, P5 0.3 fail) | Max hint: L1 (`Dict` lookup with `==`) | Predictions: 7/8 | Note: all five Core ideas kept; levels accepted (0.4 to Pair/Spec). Both 0.1 holes patched by experiment. Calculator rule added. Learner tried `Int(2)` in a vector to separate `isequal` from `===` and found the promotion to Float64. `PlayArea.jl` line 11 (`Xw2`, `Yw2` undefined) depended on REPL state. Mode: Full (assumed; not answered).
 
 ## Rolled Summary (Older Sessions)
 - Project start, no sessions yet. The architecture and reference spec were designed with AI help before tutoring began; the learner records each decision's rationale in learning/decisions.md when it first matters (schedule in docs/project-brief.md).
-- This project replaces the paused ~/Projects/FactorZoo.jl (2026-12-19). Its learning/progress.md holds earlier evidence to consult at placement: Topic 1.3 missing-value cold questions (a pass, and a fail on `NaN` through `cumprod`) and prediction misses on `NaN` with `≈` and on `@test_throws` outcomes.
+- This project replaces the paused ~/Projects/FactorZoo.jl (2026-12-19). Its learning/progress.md holds earlier evidence to consult at placement: Topic 1.3 missing-value cold questions (a pass, and a fail on `NaN` through `cumprod`), a right prediction that `[NaN, 1.1] ≈ [NaN, 1.1]` is `false` (corrected 2026-12-19: this line first called it a miss), and a miss on `@test_throws` outcomes (a wrong exception type is a Fail, not an Error; that hole was open when the project paused).
