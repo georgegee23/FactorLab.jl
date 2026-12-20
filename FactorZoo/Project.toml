@@ -1,0 +1,21 @@
+name = "FactorZoo"
+uuid = "5a3a5c66-3f22-46e4-b0a5-57fe9b9f495b"
+version = "0.1.0"
+authors = ["George Georgiev <georgegi86@gmail.com>"]
+
+[deps]
+FactorLab = "209cb50d-3898-45cb-affd-9aa40046083d"
+
+[sources]
+FactorLab = {path = "../FactorLab"}
+
+[compat]
+FactorLab = "0.1"
+Test = "1"
+julia = "1.11"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

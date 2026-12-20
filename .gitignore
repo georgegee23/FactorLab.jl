@@ -1,0 +1,14 @@
+# Workspace manifest (one, at the root). Revisit in Unit 9 for reproducibility.
+/Manifest*.toml
+
+# Coverage and allocation output
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+lcov.info
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Real or licensed data: never commit it or send it to external tools.
+/data/
