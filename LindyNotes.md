@@ -4,3 +4,7 @@ Three type of equalities:
     3. Bit storage equality (0101 = 0101). For Julia "===". 
 
 NaN (non-finite value) --> under IEEE 754 floating-point standard, NaN is unordered. NaN > 0.02 or NaN -0.02 both return false.
+
+A value that signals a bug is most useful at the moment it first appears, while you still know which asset, date and step produced it. 
+
+Binary can't store most decimal fractions exactly. 
