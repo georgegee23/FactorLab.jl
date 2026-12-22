@@ -1,10 +1,10 @@
 # Progress: FactorLab.jl + FactorZoo.jl
 
-Sessions since last Mentor review: 1
+Sessions since last Mentor review: 2
 
 ## Scoreboard
-- Cold questions passed: 2/5 (2026-12-19 placement: P2 0.4 lag across a gap, pass; P3 7.2 drift weights, pass, REPL as calculator; P1 0.1, P4 7.3, P5 0.3 fail)
-- Predictions right: 7/8 (2026-12-19: `isequal(1, 1.0)`, `1 === 1.0`, `unique([NaN, NaN, missing, missing])`, `missing | true`, `missing & false`, `isequal(NaN, -NaN)`, `NaN === -NaN` right; `missing == 5` predicted `false`, got `missing`)
+- Cold questions passed: 2/6 (2026-12-20: 0.1 `mean(skipmissing(x))` case, fail. 2026-12-19 placement: P2 0.4 lag across a gap, pass; P3 7.2 drift weights, pass, REPL as calculator; P1 0.1, P4 7.3, P5 0.3 fail)
+- Predictions right: 23/24 (2026-12-20/21: 16/16 on `NaN` and `Inf` behavior: `mean`, `filter(!isnan, ...)`, `sort`, `.>`, `1/0`, `0/0`, `isnan(1/0)`, `Inf > 1e308`, `mean` with `Inf`, `Inf - m`, `exp(1000)`, `1e308 * 10`, `log(0.0)`, `log(1 + (-1.0))`, `Float32(1e39)`, `parse(Float64, "inf")`. 2026-12-19: `isequal(1, 1.0)`, `1 === 1.0`, `unique([NaN, NaN, missing, missing])`, `missing | true`, `missing & false`, `isequal(NaN, -NaN)`, `NaN === -NaN` right; `missing == 5` predicted `false`, got `missing`)
 - Review drills caught: 0/0
 
 ## Topics
@@ -17,7 +17,7 @@ Placement done 2026-12-19 (5 probes). Levels for later units stay provisional un
 | Topic | Status (Date) | AI Level | Route | Next Decay Check | Probes Used (angles only) |
 |---|---|---|---|---|---|
 | Plumbing (Pkg, scaffolding, wiring, docstrings, show, CI, extensions) | - | Delegate | - | - | - |
-| 0.1 Missing, NaN, and equality | in progress (2026-12-19) | By hand | Build | - | `.==` vs `isequal` on `[1.0, missing, NaN]`, and which equality for test outputs (placement, fail); explain-back of `==` / `isequal` / `===` and the choice for missing positions in `compare_panels` (pass, after L1 on the `Dict` question) |
+| 0.1 Missing, NaN, and equality | needs review (2026-12-20) | By hand | Build | cold Q after 2026-12-22, fresh angle | `mean(skipmissing(x))` gives a plausible wrong value (cold Q 2026-12-20, fail: one-value date, no values, no fix); | `.==` vs `isequal` on `[1.0, missing, NaN]`, and which equality for test outputs (placement, fail); explain-back of `==` / `isequal` / `===` and the choice for missing positions in `compare_panels` (pass, after L1 on the `Dict` question) |
 | 0.2 Floating-point limits | - (not probed; probe at entry) | By hand | Build | - | - |
 | 0.3 Return arithmetic and conventions | needs review (2026-12-19) | By hand | Build | - | compounded return of +10/−10/+10 (placement, fail: gave the growth-factor expression, no number; `− 1` added after feedback) |
 | 0.4 Panel data and calendars | placement pass (2026-12-19) | Pair | Spec | - | row lag vs calendar lag across a missing row, long vs wide (placement, pass) |
@@ -71,11 +71,14 @@ Placement done 2026-12-19 (5 probes). Levels for later units stay provisional un
 - none
 
 ## Next Step
-- Piece: Topic 0.1 build piece: create learning/decisions.md and write the Unit 0 entry "missing vs. invalid values" (choice, alternatives, reason, falsifier), in the learner's words. Then the "why Julia" entry, then a 0.2 entry probe. Parked for 0.2/1.5: predict `isequal(0.1 + 0.2, 0.3)` before building `compare_panels`.
-- Working agreement: the learner writes predictions as comments in PlayArea.jl; Claude runs the file and shows raw output.
+- Piece: Unit 0 decision entry "why Julia" (choice, alternatives, reason, falsifier), in the learner's words. Then a 0.2 entry probe. Parked for 0.2/1.5: predict `isequal(0.1 + 0.2, 0.3)` before building `compare_panels`.
+- 0.1 still needs: a session where it is used without hints, then a cold question at least two days later (fresh angle: not equality, not `skipmissing` one-value).
+- Working agreement: the learner writes predictions (in chat or as comments in PlayArea.jl); Claude runs them and shows raw output.
+- Data parked until Unit 9 (2026-12-20): the learner's files are in data/ (git-ignored). Claude has not read them; confirm license and employer policy before any AI reads them, and create learning/analysis-rules.md before any use.
 - Mode: Full
 
 ## Recent Sessions (Keep Last 5)
+- **2026-12-20/21** | Piece: Topic 0.1 decision entry "missing vs. invalid values" (learning/decisions.md, learner's words; Claude transcribed, its additions in brackets) | Cold Q: 0.1 `skipmissing` case, fail | Max hint: L2 (a bad value is most useful where it first appears; choice among keep / convert / throw) | Predictions: 16/16 | Note: chose throw on `NaN` and `Inf`, checked with `isfinite`; falsifier: switch to `NaN` if `missing` is 10x slower than pure Float64 on the same computation. Experiments showed `NaN` compares `false` and sorts last (top quantile), `Inf` passes `isnan` and only turns into `NaN` at the z-score step. First working answer said "return NaN" for too few values. Said "I don't know" once on the full entry; split into parts it went through. `returns_raw.jls` (identical copy already in data/) removed from the project root; data parked. Mode: Full.
 - **2026-12-19** | Piece: Phase 0 placement, then Topic 0.1 experiments | Cold Q: placement 2/5 (P2 0.4 pass, P3 7.2 pass with REPL as calculator; P1 0.1, P4 7.3, P5 0.3 fail) | Max hint: L1 (`Dict` lookup with `==`) | Predictions: 7/8 | Note: all five Core ideas kept; levels accepted (0.4 to Pair/Spec). Both 0.1 holes patched by experiment. Calculator rule added. Learner tried `Int(2)` in a vector to separate `isequal` from `===` and found the promotion to Float64. `PlayArea.jl` line 11 (`Xw2`, `Yw2` undefined) depended on REPL state. Mode: Full (assumed; not answered).
 
 ## Rolled Summary (Older Sessions)
