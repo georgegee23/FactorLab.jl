@@ -2,5 +2,6 @@
 projects = ["FactorLab", "FactorZoo"]
 
 [deps]
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
 Nemo = "2edaba10-b0f1-5616-af89-8c11ac63239a"
 Symbolics = "0c5d862f-8b57-4792-8d23-62f2024744c7"
