@@ -1,3 +1,5 @@
+A test should have only one fault. 
+
 Three type of equalities:
     1. Numeric equality (1 = 1.0). For Julia "==".
     2. Hash equality (key = key). For Julia "isequal()".
