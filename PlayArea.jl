@@ -66,11 +66,6 @@ any_error = DataFrame(date = [1, 2, 3],
     asset = ["A", "A", "A"], 
     ret = Any[0.01, NaN, 0.02]
     )
-    
-any_error = DataFrame(date = [1, 2, 3], 
-    asset = ["A", "A", "A"], 
-    ret = Any[0.01, NaN, 0.02]
-    )
 
 asset_missing = DataFrame(date = [1, 2, 3], 
     asset = [missing, "B", "C"], 
@@ -82,15 +77,27 @@ date_missing = DataFrame(date = [1, missing, 3],
     ret = [0.01, -0.01, 0.02]
     )
 
-Panel(date_missing)
+#Panel(date_missing)
 
 using Test
 
 @testset "Panel" begin
     @test Panel(good) isa Panel
-    @test_throws "duplicate keys" Panel(dupkeys)
-    @test_throws "type Any error" Panel(any_error)
-    @test_throws "asset missing" Panel(asset_missing)
-    @test_throws "date missing" Panel(date_missing)
+    @test_throws "ArgumentError: duplicate keys" Panel(dupkeys)
+    @test_throws "ArgumentError: ret column has non-concrete type Any" Panel(any_error)
+    @test_throws "ArgumentError: Missing value in asset column" Panel(asset_missing)
+    @test_throws "ArgumentError: Missing value in date column" Panel(date_missing)
 
 end
+
+[0.01, missing, 0.03] == [0.01, missing, 0.99]
+
+# expected = [0.01, missing, 0.03]
+# out = [0.01, missing, 0.03]
+# out2 = [missing, 0.01, 0.03]
+
+# @test out .== expected
+# @test collect(skipmissing(expected)) == collect(skipmissing(out))
+# @test collect(skipmissing(expected)) == collect(skipmissing(out2))
+
+# @test isequal(out,expected)
