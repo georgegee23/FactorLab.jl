@@ -84,7 +84,7 @@ using Test
 @testset "Panel" begin
     @test Panel(good) isa Panel
     @test_throws "ArgumentError: duplicate keys" Panel(dupkeys)
-    @test_throws "ArgumentError: ret column has non-concrete type Any" Panel(any_error)
+    @test_throws "ArgumentError: ret has non-concrete type Any" Panel(any_error)
     @test_throws "ArgumentError: Missing value in asset column" Panel(asset_missing)
     @test_throws "ArgumentError: Missing value in date column" Panel(date_missing)
 
